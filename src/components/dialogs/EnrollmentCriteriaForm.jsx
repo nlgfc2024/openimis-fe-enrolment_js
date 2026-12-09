@@ -34,6 +34,8 @@ const Actions = styled('div')(({ theme }) => ({
   display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: theme.spacing(1.5),
   width: '100%', padding: theme.spacing(1.5, 0, 2.5),
 }));
+const PrimaryAction = styled('div')({ marginLeft: 'auto' });
+const CriteriaNote = styled(Typography)(({ theme }) => ({ marginBottom: theme.spacing(1) }));
 const SummaryActions = styled('div')(({ theme }) => ({
   display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: theme.spacing(2),
   padding: theme.spacing(3, 0),
@@ -259,7 +261,12 @@ export function EnrollmentCriteriaForm({
       {/* The enrolment rules, including the Phase's saved criteria, are the single
           place the form describes eligibility. */}
       {showMandatoryCriteria && (
-        <ProgrammeProfileSummary benefitPlanId={benefitPlanId} status={status} household={!!household} phaseCriteria={phaseCriteria} />
+        <>
+          <CriteriaNote variant="body2" color="textSecondary">
+            {formatMessage(intl, 'enrolment', 'enrolment.criteria.readOnly')}
+          </CriteriaNote>
+          <ProgrammeProfileSummary benefitPlanId={benefitPlanId} status={status} household={!!household} phaseCriteria={phaseCriteria} />
+        </>
       )}
       {showOperatorFilters && <Typography variant="subtitle1">{formatMessage(intl, 'enrolment', 'enrolment.additionalFilters')}</Typography>}
       {showOperatorFilters && visibleOperators.map((filter, index) => (
@@ -277,7 +284,9 @@ export function EnrollmentCriteriaForm({
           <Button startIcon={<AddCircle />} onClick={addFilter} disabled={isSubmitting} color="primary">{formatMessage(intl, 'enrolment', 'enrolment.addFilters')}</Button>
           <Button onClick={clearFilters} disabled={isSubmitting || operatorFilters.length === 0} color="primary">{formatMessage(intl, 'enrolment', 'enrolment.clearAllFilters')}</Button>
         </>}
-        <Button onClick={previewEnrollment} variant="contained" color="primary" disabled={!object || !status || isPreviewing || isSubmitting}>{formatMessage(intl, 'enrolment', 'enrolment.previewEnrollment')}</Button>
+        <PrimaryAction>
+          <Button onClick={previewEnrollment} variant="contained" color="primary" disabled={!object || !status || isPreviewing || isSubmitting}>{formatMessage(intl, 'enrolment', 'enrolment.previewEnrollment')}</Button>
+        </PrimaryAction>
       </Actions>
       <Divider />
       {previewError && <Alert severity="error">{errorMessage(previewError, formatMessage(intl, 'enrolment', 'enrolment.previewFailed'))}</Alert>}
