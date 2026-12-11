@@ -9,7 +9,7 @@ import {
   historyPush,
 } from '@openimis/fe-core';
 
-function IndividualEnrolmentMenu({ intl, history }) {
+function IndividualEnrolmentMenu({ intl, history, label = 'enrolment.buttonLabel' }) {
   const modulesManager = useModulesManager();
   return (
     <Button
@@ -19,7 +19,7 @@ function IndividualEnrolmentMenu({ intl, history }) {
       startIcon={<PersonAdd />}
       onClick={() => historyPush(modulesManager, history, 'enrolment.route.individual')}
     >
-      {formatMessage(intl, 'enrolment', 'enrolment.buttonLabel')}
+      {formatMessage(intl, 'enrolment', label)}
     </Button>
   );
 }
