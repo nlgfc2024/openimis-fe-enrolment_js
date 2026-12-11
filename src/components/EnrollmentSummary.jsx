@@ -12,9 +12,7 @@ const SummaryCard = styled(Paper)(({ theme }) => ({
 }));
 const EmptyPool = styled(Typography)(({ theme }) => ({ marginTop: theme.spacing(1.5) }));
 
-// rulesShown: the enrolment profile rules are on screen, so the summary shows
-// only results and leaves the profile and sort order to the rules.
-export default function EnrollmentSummary({ summary, household, rulesShown = false }) {
+export default function EnrollmentSummary({ summary, household }) {
   const modulesManager = useModulesManager();
   const { formatMessage, formatMessageWithValues } = useTranslations('enrolment', modulesManager);
   const entity = household ? 'Groups' : 'Individuals';
@@ -24,7 +22,7 @@ export default function EnrollmentSummary({ summary, household, rulesShown = fal
   const pool = summary.poolSize ?? Math.max(0, matching - assigned);
   const selected = summary.willEnrol ?? summary[`numberOf${entity}ToUpload`] ?? 0;
   const ranking = parseJsonValue(summary.enrolmentRanking, {});
-  const order = rulesShown ? '' : describeOrderBy(ranking.order_by, ruleLabeller(formatMessage));
+  const order = describeOrderBy(ranking.order_by, ruleLabeller(formatMessage));
   const minimumScore = ranking.minimum_score;
   const quotaFill = parseJsonValue(summary.quotaFill);
   const total = Number(selected);
@@ -55,12 +53,10 @@ export default function EnrollmentSummary({ summary, household, rulesShown = fal
     ['unassigned', summary[`numberOf${entity}NotAssignedToProgramme`], 6],
     ['assignedPhase', assigned, 6],
   ];
-  if (!rulesShown) {
-    cards.push([
-      'programmeProfile', summary.programmeProfile ?? formatMessage('enrolment.noProgrammeProfile'), 6,
-      formatMessage('enrolment.cards.programmeProfile'),
-    ]);
-  }
+  cards.push([
+    'programmeProfile', summary.programmeProfile ?? formatMessage('enrolment.noProgrammeProfile'), 6,
+    formatMessage('enrolment.cards.programmeProfile'),
+  ]);
   if (minimumScore !== undefined && minimumScore !== null) {
     cards.push([
       'belowMinimumScore', summary.belowMinimumScore, 6,
@@ -104,12 +100,12 @@ export default function EnrollmentSummary({ summary, household, rulesShown = fal
           {formatMessage(household ? 'enrolment.emptyPool.households' : 'enrolment.emptyPool.individuals')}
         </EmptyPool>
       )}
-      {!rulesShown && (
-        <SummaryCard elevation={1}>
-          <Typography variant="h6" gutterBottom>{formatMessage('enrolment.membershipRule')}</Typography>
-          <Typography>{formatMessage(household ? 'enrolment.membershipRule.groups' : 'enrolment.membershipRule.individuals')}</Typography>
-        </SummaryCard>
-      )}
+      <SummaryCard elevation={1}>
+        <Typography variant="h6" gutterBottom>{formatMessage('enrolment.membershipRule')}</Typography>
+        <Typography>
+          {formatMessage(household ? 'enrolment.membershipRule.groups' : 'enrolment.membershipRule.individuals')}
+        </Typography>
+      </SummaryCard>
     </section>
   );
 }
