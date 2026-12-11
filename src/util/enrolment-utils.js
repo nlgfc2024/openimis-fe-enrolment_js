@@ -190,26 +190,6 @@ export function describeOrderBy(orderBy, label = keepValue) {
   }).join(', ');
 }
 
-// The value a rule reads, for example "Household head: age".
-export function describeTarget(item, label = keepValue) {
-  return `${subjectPrefix(item?.subject, label)}${item?.field || item?.derived}`;
-}
-
-const FILTER_SYMBOLS = {
-  exact: '=', iexact: '=', lt: '<', lte: '≤', gt: '>', gte: '≥',
-};
-
-export function filterSymbol(filter) {
-  return FILTER_SYMBOLS[filter] || filter || '=';
-}
-
-// A profile criterion or quota condition, for example "Primary worker: age ≥ 18".
-export function describeCriterion(criterion, label = keepValue) {
-  if (!criterion || typeof criterion !== 'object') return '';
-  const value = Array.isArray(criterion.value) ? criterion.value.join(', ') : criterion.value;
-  return `${describeTarget(criterion, label)} ${filterSymbol(criterion.filter)} ${value}`;
-}
-
 // Whole-number percentages of total that add up to the counts' share of it
 // (100 when the counts make up the total): each share is rounded down, then the
 // points left over go to the largest remainders, the earlier one on a tie.

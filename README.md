@@ -36,34 +36,19 @@ authoritative and rejects district requests while disabled. No Phase schema or
 Social Protection creation-default edits are needed. Saved district operator values
 are omitted while the frontend flag is disabled; stale previews are invalidated.
 
-## Enrolment summary and profile rules
+## Enrolment summary
 
-`ProgrammeProfileSummary` shows the enrolment rules that apply to a benefit
-plan and beneficiary status: the profile's eligibility criteria with their
-subjects, its ranking (score items, minimum score, sort order, quotas and
-limit), and why the benefit plan's type cannot use the profile, if it cannot.
-It uses the backend `enrolmentProgrammeProfile` query, which needs the benefit
-plan read right. It is published as `enrolment.ProgrammeProfileSummary` with
-props `benefitPlanId` (UUID or Relay ID) and `status`; pass `household` (true or
-false) to list the fixed backend rules (verified, primary worker or no active
-household) with the profile criteria.
-
-On the enrolment form these rules replace the read-only rows of the benefit
-plan's saved criteria: those criteria join the same eligibility line, labelled
-as the criteria rows label their fields (core `advancedFilters.<field>`) and
-read on the household on a household benefit plan. Hide the rules with
-`show_mandatory_criteria_summary: false`. When an operator filter reads one of
+The enrolment form does not list the eligibility criteria. The benefit plan's
+saved criteria and the enrolment profile still apply to every preview and
+enrolment. When an operator filter reads one of
 `enrollment_ui.verification_filter_fields` (default `["validation_status"]`, the
 backend `registry_*_verification_field`), the form warns that the fixed
 membership restriction still applies.
 
-While the rules are shown, the enrolment preview shows results only: how many
-eligible records fell below the profile's `minimum_score` and the quota
-allocation (places filled through each quota and from the rest of the ranked
-list, each as a share of the selected records). With the rules hidden it
-also shows the profile applied, the sort order (naming the household member a
-GROUP sort reads) and the membership restriction. These come from the backend
-summary fields `programmeProfile`, `belowMinimumScore` and `quotaFill`.
-
-These need a backend Enrolment module that provides the summary fields and the
-`enrolmentProgrammeProfile` query.
+The enrolment preview shows the profile applied, how many eligible records fell
+below the profile's `minimum_score`, the sort order (naming the household member
+a GROUP sort reads), the quota allocation (places filled through each quota and
+from the rest of the ranked list, each as a share of the selected records) and
+the membership restriction. These come from the backend summary fields
+`programmeProfile`, `belowMinimumScore` and `quotaFill`, which need a backend
+Enrolment module that provides them.

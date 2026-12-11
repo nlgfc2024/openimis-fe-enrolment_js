@@ -15,7 +15,6 @@ const plain = ({ children, ...props }) => React.createElement('div', null, child
 const button = ({ children, onClick, disabled }) => React.createElement('button', { onClick, disabled }, children);
 const noop = () => {};
 let rowProps;
-let profileProps;
 const Form = load(path.join(__dirname, '../src/components/dialogs/EnrollmentCriteriaForm.jsx'), {
   '@material-ui/core': { Backdrop: plain, Button: button, CircularProgress: plain, Divider: plain, Typography: plain },
   '@material-ui/core/styles': { styled: (component) => () => component },
@@ -23,7 +22,6 @@ const Form = load(path.join(__dirname, '../src/components/dialogs/EnrollmentCrit
   '@openimis/fe-core': { decodeId: (id) => id, formatMessage: (_intl, _module, key) => key, formatMessageWithValues: (_intl, _module, key) => key },
   'react-intl': { injectIntl: (component) => component }, 'react-redux': { connect: () => (component) => component },
   './AdvancedCriteriaRowValue': { __esModule: true, default: (props) => { rowProps = props; return null; } }, '../EnrollmentSummary': { __esModule: true, default: ({ summary }) => React.createElement('output', null, summary.willEnrol) },
-  '../ProgrammeProfileSummary': { __esModule: true, default: (props) => { profileProps = props; return null; } },
   './IndividualPreviewEnrollmentDialog': { __esModule: true, default: plain }, './GroupPreviewEnrollmentDialog': { __esModule: true, default: plain },
   '../../constants': { CLEARED_STATE_FILTER: { field: '', filter: '', type: '', value: '' }, INDIVIDUAL: 'Individual' },
   'redux': { bindActionCreators: (actions) => actions }, '../../util/enrolment-utils': utils, '../../actions': {},
@@ -91,7 +89,7 @@ test('config enables district without a schema and disabling it clears the curre
   await act(async () => ReactDOM.unmountComponentAtNode(container)); container.remove();
 });
 
-test('the enrolment rules replace the Phase criteria rows on the form', async () => {
+test('the form lists neither the eligibility criteria nor the Phase criteria rows', async () => {
   const container = document.createElement('div'); document.body.appendChild(container);
   const props = {
     intl: {}, household: false, object: { id: 'phase-a', name: 'A' }, objectToSave: {}, customFilters: [],
@@ -103,18 +101,10 @@ test('the enrolment rules replace the Phase criteria rows on the form', async ()
     fetchCustomFilter: noop, setAppliedCustomFilters: noop, setAppliedFiltersRowStructure: noop, updateAttributes: noop,
     clearEnrollmentSummary: noop, clearConfirm: noop, coreAlert: noop, coreConfirm: noop, rights: [],
   };
-  profileProps = null;
   rowProps = null;
   await act(async () => { ReactDOM.render(React.createElement(Form, props), container); });
-  assert.deepEqual(profileProps.benefitPlanId, 'phase-a');
-  assert.deepEqual([profileProps.status, profileProps.household], ['POTENTIAL', false]);
-  assert.deepEqual(profileProps.phaseCriteria.map(({ field, filter, value }) => [field, filter, value]), [['fit_for_work', 'exact', '1']]);
   assert.equal(rowProps, null);
-  profileProps = null;
-  await act(async () => {
-    ReactDOM.render(React.createElement(Form, { ...props, enrollmentUi: { show_mandatory_criteria_summary: false } }), container);
-  });
-  assert.equal(profileProps, null);
+  assert.ok(!container.textContent.includes('fit_for_work'));
   await act(async () => ReactDOM.unmountComponentAtNode(container)); container.remove();
 });
 
