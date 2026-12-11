@@ -5,6 +5,7 @@ import Person from '@material-ui/icons/Person';
 import People from '@material-ui/icons/People';
 import EnrollmentPage from './pages/EnrollmentPage';
 import EnrollmentGroupPage from './pages/EnrollmentGroupPage';
+import EnrolmentSelectionPage from './pages/EnrolmentSelectionPage';
 import reducer from './reducer';
 import messagesEn from './translations/en.json';
 import { RIGHT_GROUP_CREATE, RIGHT_INDIVIDUAL_CREATE } from './constants';
@@ -29,6 +30,11 @@ const DEFAULT_CONFIG = {
   translations: [{ key: 'en', messages: messagesEn }],
   reducers: [{ key: 'enrolment', reducer }],
   'core.Router': [
+    {
+      path: 'enrolment',
+      component: EnrolmentSelectionPage,
+      requiredRights: [RIGHT_INDIVIDUAL_CREATE, RIGHT_GROUP_CREATE],
+    },
     {
       path: ROUTE_INDIVIDUAL_ENROLMENT,
       text: 'enrolment.menu.individuals',
@@ -60,6 +66,8 @@ const DEFAULT_CONFIG = {
   'socialProtection.MainMenu': [
     {
       id: 'enrolment.menu',
+      route: '/enrolment',
+      filter: (rights) => rights.includes(RIGHT_INDIVIDUAL_CREATE) || rights.includes(RIGHT_GROUP_CREATE),
       text: <FormattedMessage module="enrolment" id="menu.title" />,
       icon: <AssignmentInd />,
       children: [
