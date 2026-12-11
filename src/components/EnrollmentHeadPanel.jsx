@@ -10,7 +10,6 @@ import {
   decodeId,
   FormPanel,
   PublishedComponent,
-  formatMessage,
   withModulesManager,
 } from '@openimis/fe-core';
 import AdvancedCriteriaForm from './dialogs/AdvancedCriteriaForm';
@@ -49,7 +48,7 @@ class EnrollmentHeadPanel extends FormPanel {
 
   render() {
     // eslint-disable-next-line no-unused-vars
-    const { edited, intl } = this.props;
+    const { edited } = this.props;
     const { appliedCustomFilters, appliedFiltersRowStructure } = this.state;
     const enrollmentUi = this.props.modulesManager?.getRef('enrolment.enrollmentUiConfig')
       || this.props.modulesManager?.getRef('individual.enrollmentUiConfig');
@@ -79,28 +78,22 @@ class EnrollmentHeadPanel extends FormPanel {
         </StyledGrid>
         <Divider />
         <StyledGrid>
-          <>
-            <div className="item">
-              {formatMessage(intl, 'enrolment', 'enrolment.criteria')}
-            </div>
-            <Divider />
-            <StyledGrid container className="item">
-              <AdvancedCriteriaForm
-                object={edited.benefitPlan}
-                objectToSave={edited}
-                moduleName="individual"
-                objectType="Individual"
-                setAppliedCustomFilters={this.setAppliedCustomFilters}
-                appliedCustomFilters={appliedCustomFilters}
-                appliedFiltersRowStructure={appliedFiltersRowStructure}
-                setAppliedFiltersRowStructure={this.setAppliedFiltersRowStructure}
-                updateAttributes={this.updateJsonExt}
-                additionalParams={edited?.benefitPlan ? { benefitPlan: `${decodeId(edited.benefitPlan.id)}` } : null}
-                edited={edited}
-                enrollmentUi={enrollmentUi}
-              />
-            </StyledGrid>
-          </>
+          <StyledGrid container className="item">
+            <AdvancedCriteriaForm
+              object={edited.benefitPlan}
+              objectToSave={edited}
+              moduleName="individual"
+              objectType="Individual"
+              setAppliedCustomFilters={this.setAppliedCustomFilters}
+              appliedCustomFilters={appliedCustomFilters}
+              appliedFiltersRowStructure={appliedFiltersRowStructure}
+              setAppliedFiltersRowStructure={this.setAppliedFiltersRowStructure}
+              updateAttributes={this.updateJsonExt}
+              additionalParams={edited?.benefitPlan ? { benefitPlan: `${decodeId(edited.benefitPlan.id)}` } : null}
+              edited={edited}
+              enrollmentUi={enrollmentUi}
+            />
+          </StyledGrid>
         </StyledGrid>
       </>
     );

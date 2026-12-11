@@ -17,7 +17,6 @@ const ROUTE_INDIVIDUAL_ENROLMENT = 'enrolment/individuals';
 const ROUTE_GROUP_ENROLMENT = 'enrolment/groups';
 
 const DEFAULT_ENROLLMENT_UI = {
-  show_mandatory_criteria_summary: true,
   show_advanced_operator_filters: true,
   show_enrollment_guidance: true,
   // Operator filters on these fields get a warning that the backend's own

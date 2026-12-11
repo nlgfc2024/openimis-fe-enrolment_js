@@ -15,7 +15,6 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import AdvancedCriteriaRowValue from './AdvancedCriteriaRowValue';
 import EnrollmentSummary from '../EnrollmentSummary';
-import ProgrammeProfileSummary from '../ProgrammeProfileSummary';
 import IndividualPreviewEnrollmentDialog from './IndividualPreviewEnrollmentDialog';
 import GroupPreviewEnrollmentDialog from './GroupPreviewEnrollmentDialog';
 import { CLEARED_STATE_FILTER, INDIVIDUAL } from '../../constants';
@@ -35,7 +34,6 @@ const Actions = styled('div')(({ theme }) => ({
   width: '100%', padding: theme.spacing(1.5, 0, 2.5),
 }));
 const PrimaryAction = styled('div')({ marginLeft: 'auto' });
-const CriteriaNote = styled(Typography)(({ theme }) => ({ marginBottom: theme.spacing(1) }));
 const SummaryActions = styled('div')(({ theme }) => ({
   display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: theme.spacing(2),
   padding: theme.spacing(3, 0),
@@ -80,7 +78,6 @@ export function EnrollmentCriteriaForm({
   const mountedRef = useRef(true);
   const status = edited?.status;
   const benefitPlanId = object?.id ? decodeId(object.id) : null;
-  const showMandatoryCriteria = enrollmentUi?.show_mandatory_criteria_summary ?? true;
   const showOperatorFilters = enrollmentUi?.show_advanced_operator_filters ?? true;
   const districtEnabled = household && enrollmentUi?.enable_household_district_filter === true;
   const availableFilters = enrolmentFilterDefinitions(customFilters, household, districtEnabled);
@@ -258,16 +255,6 @@ export function EnrollmentCriteriaForm({
       <LoadingBackdrop open={isSubmitting || isPreviewing} aria-label={formatMessage(intl, 'core', 'loading')}>
         <CircularProgress color="inherit" />
       </LoadingBackdrop>
-      {/* The enrolment rules, including the Phase's saved criteria, are the single
-          place the form describes eligibility. */}
-      {showMandatoryCriteria && (
-        <>
-          <CriteriaNote variant="body2" color="textSecondary">
-            {formatMessage(intl, 'enrolment', 'enrolment.criteria.readOnly')}
-          </CriteriaNote>
-          <ProgrammeProfileSummary benefitPlanId={benefitPlanId} status={status} household={!!household} phaseCriteria={phaseCriteria} />
-        </>
-      )}
       {showOperatorFilters && <Typography variant="subtitle1">{formatMessage(intl, 'enrolment', 'enrolment.additionalFilters')}</Typography>}
       {showOperatorFilters && visibleOperators.map((filter, index) => (
         <AdvancedCriteriaRowValue key={`operator-${index}`} customFilters={availableFilters} currentFilter={filter}
@@ -291,7 +278,7 @@ export function EnrollmentCriteriaForm({
       <Divider />
       {previewError && <Alert severity="error">{errorMessage(previewError, formatMessage(intl, 'enrolment', 'enrolment.previewFailed'))}</Alert>}
       {validPreview && previewSummary && <div>
-        <EnrollmentSummary summary={previewSummary} household={household} rulesShown={showMandatoryCriteria} />
+        <EnrollmentSummary summary={previewSummary} household={household} />
         <SummaryActions>
           <Button onClick={openConfirmation} variant="contained" color="primary" disabled={isSubmitting || selectedCount === 0}>{formatMessage(intl, 'enrolment', 'enrolment.confirmEnrollment')}</Button>
           <PreviewDialog rights={rights} advancedCriteria={toGraphQLStringLiterals(preview.conditions)}

@@ -12,8 +12,6 @@
   "enrolment.cancel": "Cancel",
   "enrolment.summary": "Enrolment preview",
   "enrolment.addFilters": "Add Filters",
-  "enrolment.criteria": "Eligibility criteria and additional filters",
-  "enrolment.criteria.readOnly": "Eligibility criteria are set on the selected Phase and cannot be changed here. Use additional filters to narrow the preview.",
   "enrolment.additionalFilters": "Additional filters",
   "enrolment.clearAllFilters": "Clear All Filters",
   "enrolment.previewEnrollment": "Preview Enrolment",

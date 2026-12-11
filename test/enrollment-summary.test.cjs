@@ -17,8 +17,8 @@ const Summary = load(path.join(__dirname, '../src/components/EnrollmentSummary.j
   },
   '../util/enrolment-utils': utils,
 }).default;
-const render = (summary, household = true, rulesShown = false) => renderToStaticMarkup(
-  React.createElement(Summary, { summary, household, rulesShown }),
+const render = (summary, household = true) => renderToStaticMarkup(
+  React.createElement(Summary, { summary, household }),
 );
 test('household cards show the target, already enrolled, eligible and to be enrolled counts', () => {
   const html = render({
@@ -58,17 +58,6 @@ test('the summary names the profile, the minimum score cut, the quota fill and t
     'Others: 6, representing 50%',
     'Score (highest first), Household head: household_pmt_score (lowest first)',
   ]) assert.ok(html.includes(text), text);
-});
-test('with the profile rules on screen the summary shows results only', () => {
-  const html = render(rankedSummary, true, true);
-  assert.ok(!html.includes('Enrolment profile applied'));
-  assert.ok(!html.includes(messages['enrolment.rankingOrder']));
-  assert.ok(!html.includes(messages['enrolment.membershipRule']));
-  assert.ok(!html.includes('eligible records will be enrolled'));
-  assert.ok(html.includes('Quota allocation'));
-  for (const text of ['Eligible but below the minimum score of 60', 'Female: 4, representing 33%']) {
-    assert.ok(html.includes(text), text);
-  }
 });
 test('an empty pool is explained and reserved places are left out', () => {
   const html = render({ ...rankedSummary, willEnrol: 0, poolSize: 0 });
