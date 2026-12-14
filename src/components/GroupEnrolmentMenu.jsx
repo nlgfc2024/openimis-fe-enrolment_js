@@ -12,6 +12,7 @@ import {
 function GroupEnrolmentMenu({
   intl,
   history,
+  label = 'enrolment.buttonLabel',
 }) {
   const modulesManager = useModulesManager();
 
@@ -23,7 +24,7 @@ function GroupEnrolmentMenu({
       startIcon={<PersonAdd />}
       onClick={() => historyPush(modulesManager, history, 'enrolment.route.group')}
     >
-      {formatMessage(intl, 'enrolment', 'enrolment.buttonLabel')}
+      {formatMessage(intl, 'enrolment', label)}
     </Button>
   );
 }
