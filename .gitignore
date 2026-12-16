@@ -3,3 +3,5 @@ dist/
 *.log
 .idea/
 .vscode/
+.yarn/install-state.gz
+.yarnrc.yml
